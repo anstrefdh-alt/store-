@@ -9,12 +9,12 @@ use App\Models\Category;
 class ProductController extends Controller
 {
     // عرض جميع المنتجات
-    public function index()
-    {
-        $products = Product::all();
-        return view('admin.products.index', compact('products'));
-    }
-
+  public function index()
+{
+    $products = Product::all();
+    $categories = Category::pluck('name', 'id');
+    return view('admin.products.index', compact('products', 'categories'));
+}
     // عرض صفحة إضافة منتج
     public function create()
     {

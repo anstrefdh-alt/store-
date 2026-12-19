@@ -21,7 +21,7 @@
             <tr>
                 <th scope="row">{{ $product->id }}</th>
                 <td>{{ $product->name }}</td>
-                <td>{{ $product->category }}</td>
+             <td>{{ $categories->get($product->category, 'بدون صنف') }}</td>
                 <td>${{ $product->price }}</td>
                 <td>{{ $product->quantity }}</td>
                 <td>
